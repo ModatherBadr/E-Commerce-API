@@ -44,6 +44,14 @@ A backend e-commerce REST API built with **ASP.NET Core 8**, **C#**, and **SQL S
 - Application logging
 - Dependency injection
 
+## API Preview
+
+The Swagger UI documents the API endpoints grouped by feature:
+
+![Swagger API overview](assets/swagger-overview.jpg)
+
+> The screenshot above shows the Auth, Orders, Payments, and Products endpoint groups.
+
 ## Architecture
 
 The solution is separated into three projects:
@@ -159,6 +167,8 @@ E-Commerce-API/
 ├── Middleware/
 ├── Database/
 │   └── ECommerceDB.sql
+├── assets/
+│   └── swagger-overview.jpg
 ├── E-CommerceApiProject.csproj
 ├── E-CommerceApiProject.slnx
 ├── Program.cs
