@@ -1,100 +1,193 @@
-\# E-Commerce REST API
+# E-Commerce REST API
 
+A backend e-commerce REST API built with **ASP.NET Core 8**, **C#**, and **SQL Server**. The project focuses on clean separation of concerns, secure authentication and authorization, and database operations implemented with **ADO.NET** and **T-SQL stored procedures**.
 
+## Tech Stack
 
-A RESTful E-Commerce API built with ASP.NET Core .NET 8,
+- **Framework:** ASP.NET Core Web API (.NET 8)
+- **Language:** C#
+- **Database:** Microsoft SQL Server
+- **Data access:** ADO.NET, Microsoft.Data.SqlClient, stored procedures
+- **Authentication:** JWT Bearer Authentication
+- **API documentation:** Swagger / OpenAPI
+- **Architecture:** Three-Tier Architecture (API, Business, Data Access)
 
-SQL Server, ADO.NET, and Stored Procedures.
+## Features
 
+### Authentication and Authorization
+- User registration and login
+- Password hashing
+- JWT token generation and validation
+- Role-based authorization for Admin, Employee, and Customer
+- Customer ownership checks for order-related operations
 
+### Products
+- Product management endpoints
+- Pagination, filtering, searching, and sorting
+- Soft deletion
 
-\## Technologies
+### Orders
+- Create and retrieve orders
+- Customer and order ownership validation
+- Order status transition validation
+- Order cancellation with stock restoration where applicable
 
+### Payments
+- Payment creation and retrieval
+- Duplicate payment prevention
+- Payment confirmation
+- Simulated payment workflow (no external payment gateway is integrated)
 
+### API Reliability
+- Global exception-handling middleware
+- Request model validation
+- Application logging
+- Dependency injection
 
-\- C#
+## Architecture
 
-\- ASP.NET Core Web API (.NET 8)
+The solution is separated into three projects:
 
-\- SQL Server
+| Project | Responsibility |
+| --- | --- |
+| `E-CommerceApiProject` | HTTP endpoints, controllers, middleware, and application configuration |
+| `E-CommerceBusinessLayer` | Business rules, validation, services, DTOs, and interfaces |
+| `E-CommerceDataAccessLayer` | SQL Server access, connection factory, and stored-procedure execution |
 
-\- ADO.NET
+### Request Flow
 
-\- T-SQL and Stored Procedures
+```mermaid
+flowchart TD
+    A[HTTP Request] --> B[API Layer]
+    B --> C[Business Layer]
+    C --> D[Data Access Layer]
+    D --> E[(SQL Server)]
+    E --> D
+    D --> C
+    C --> B
+    B --> F[HTTP Response]
+```
 
-\- JWT Authentication
+Controllers handle HTTP concerns, the Business Layer enforces application rules, and the Data Access Layer communicates with SQL Server. Database operations are performed through stored procedures.
 
-\- Swagger
+## Database
 
-\- Three-Tier Architecture
+The SQL Server database setup script is available at:
 
+[`Database/ECommerceDB.sql`](Database/ECommerceDB.sql)
 
+Run this script in SQL Server Management Studio (SSMS) to create the database objects required by the API.
 
-\## Features
+## Getting Started
 
+### Prerequisites
 
+- .NET 8 SDK
+- SQL Server
+- SQL Server Management Studio (SSMS), or another SQL client
 
-\- Product and Category Management
+### 1. Clone the repository
 
-\- Shopping Cart
+```bash
+git clone https://github.com/ModatherBadr/E-Commerce-API.git
+cd E-Commerce-API
+```
 
-\- Order Management
+### 2. Create the database
 
-\- Simulated Payment Processing
+Open `Database/ECommerceDB.sql` in SSMS and execute the script.
 
-\- JWT Authentication and Role-Based Authorization
+### 3. Configure local secrets
 
-\- Pagination, Filtering, Searching, and Sorting
+The API reads its connection string and JWT settings from configuration. Keep machine-specific connection strings and the JWT signing key out of source control.
 
-\- Global Exception Handling
+From the API project directory, initialize .NET User Secrets:
 
+```bash
+dotnet user-secrets init
+```
 
+Set your SQL Server connection string:
 
-\## Architecture
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "YOUR_SQL_SERVER_CONNECTION_STRING"
+```
 
+Set a strong JWT signing key (use a securely generated key; do not commit it):
 
+```bash
+dotnet user-secrets set "JwtSettings:SecretKey" "YOUR_LONG_RANDOM_SECRET_KEY"
+```
 
-\- API Layer
+The issuer and audience are configured in `appsettings.json`. Adjust them if your local configuration requires it.
 
-\- Business Layer
+### 4. Restore packages and build
 
-\- Data Access Layer
+```bash
+dotnet restore E-CommerceApiProject.slnx
+dotnet build E-CommerceApiProject.slnx
+```
 
+### 5. Run the API
 
+```bash
+dotnet run --project E-CommerceApiProject.csproj
+```
 
-\## User Roles
+When the application starts, open the Swagger UI at:
 
+`https://localhost:<port>/swagger` or `http://localhost:<port>/swagger`
 
+Use the local URL and port printed by the application.
 
-\- Admin
+## API Usage
 
-\- Employee
+Use Swagger to explore the available endpoints.
 
-\- Customer
+For protected endpoints:
+1. Register a user and log in.
+2. Copy the JWT token returned by the login endpoint.
+3. Select **Authorize** in Swagger.
+4. Enter the token using the Bearer authentication scheme.
+5. Call the authorized endpoints permitted for that user's role.
 
+## Project Structure
 
+```text
+E-Commerce-API/
+├── Controller/
+├── Middleware/
+├── Database/
+│   └── ECommerceDB.sql
+├── E-CommerceApiProject.csproj
+├── E-CommerceApiProject.slnx
+├── Program.cs
+├── E-CommerceBusinessLayer/
+│   ├── DTOs/
+│   ├── Exceptions/
+│   ├── Interfaces/
+│   ├── Security/
+│   ├── Services/
+│   └── Settings/
+└── E-CommerceDataAccessLayer/
+    ├── Data/
+    └── SqlConnectionFactory.cs
+```
 
-\## Database
+## Notes
 
+- This project is a learning and portfolio project demonstrating backend API development patterns.
+- Payment processing is simulated; it is not connected to a real payment provider.
+- Configure your own SQL Server connection string and JWT signing key before running the API.
+- Never commit passwords, connection-string credentials, JWT signing keys, or other secrets.
 
+## Author
 
-The project uses SQL Server with ADO.NET and stored
+**Mudathir Badreldin Adam**
 
-procedures for database operations.
+- GitHub: [@ModatherBadr](https://github.com/ModatherBadr)
+- LinkedIn: [Modathir Badr](https://www.linkedin.com/in/modather-badr-50015b43b/)
 
+---
 
-
-\## Getting Started
-
-
-
-1\. Clone the repository.
-
-2\. Create the ECommerceDB database.
-
-3\. Execute the SQL script in the Database folder.
-
-4\. Configure the connection string and JWT settings.
-
-5\. Run the API and open Swagger.
-
+If you find this project useful, feel free to explore the code and provide feedback.
