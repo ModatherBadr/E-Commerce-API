@@ -48,7 +48,7 @@ A backend e-commerce REST API built with **ASP.NET Core 8**, **C#**, and **SQL S
 
 The Swagger UI documents the API endpoints grouped by feature:
 
-![Swagger API overview](https://raw.githubusercontent.com/ModatherBadr/E-Commerce-API/main/assets/swagger-overview.png)
+![Swagger API overview](./assets/swagger-overview.png)
 
 > The screenshot above shows the Auth, Orders, Payments, and Products endpoint groups.
 
