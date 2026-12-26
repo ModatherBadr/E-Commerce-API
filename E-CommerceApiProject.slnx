@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="../E-CommerceBusinessLayer/E-CommerceBusinessLayer.csproj" />
-  <Project Path="../E-CommerceDataAccessLayer/E-CommerceDataAccessLayer.csproj" />
+  <Project Path="E-CommerceBusinessLayer/E-CommerceBusinessLayer.csproj" />
+  <Project Path="E-CommerceDataAccessLayer/E-CommerceDataAccessLayer.csproj" />
   <Project Path="E-CommerceApiProject.csproj" />
 </Solution>

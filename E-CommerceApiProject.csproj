@@ -15,9 +15,14 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\E-CommerceBusinessLayer\E-CommerceBusinessLayer.csproj" />
-    <ProjectReference Include="..\E-CommerceDataAccessLayer\E-CommerceDataAccessLayer.csproj" />
-  </ItemGroup>
+<ItemGroup>
+    <ProjectReference Include="E-CommerceBusinessLayer\E-CommerceBusinessLayer.csproj" />
+    <ProjectReference Include="E-CommerceDataAccessLayer\E-CommerceDataAccessLayer.csproj" />
+</ItemGroup>
+
+<ItemGroup>
+  <Compile Remove="E-CommerceBusinessLayer\**\*.cs" />
+  <Compile Remove="E-CommerceDataAccessLayer\**\*.cs" />
+</ItemGroup>
 
 </Project>
